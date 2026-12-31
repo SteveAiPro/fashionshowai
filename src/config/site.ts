@@ -154,7 +154,7 @@ export const site = {
     updatedAt: '2026-12-31',
     // Search Console / Bing Webmaster 选“HTML 标记”验证时填 content 值；用 DNS 验证则留空
     googleVerification: '',
-    bingVerification: '',
+    bingVerification: '053FADD9B8EC81826CAC01500CAA1B2E',
     // IndexNow key（8–128 位字母数字）：填了才会公开 /<key>.txt，配合 npm run seo:indexnow 推送
     indexNowKey: '',
     // 品牌社媒主页，写进 Organization.sameAs
