@@ -25,6 +25,14 @@ const SECURITY_HEADERS: Record<string, string> = {
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const url = new URL(request.url)
+    // www → 裸域 301：canonical、sitemap、CSRF 同源校验都以 SITE_URL（裸域）为准
+    if (url.hostname.startsWith('www.')) {
+      const target = new URL(url.toString())
+      target.hostname = url.hostname.replace(/^www\./, '')
+      target.protocol = 'https:'
+      target.port = ''
+      return Response.redirect(target.toString(), 301)
+    }
     const { pathname } = url
     const toHono = pathname.startsWith('/api/') || pathname.startsWith('/media/') || pathname.startsWith('/i/') || isSeoPath(pathname)
     // 页面统一无尾斜杠：/pricing/ → 301 /pricing（TanStack 默认 307，不传递权重）
