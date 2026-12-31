@@ -13,6 +13,8 @@ import { CLIENT_ERROR_PATH, summarizeClientError } from './client-error'
 import { clawbackStatements, expireStatements, ledgerStatements } from './credits'
 import { CSP_REPORT_PATH, summarizeCspReports } from './csp'
 import { exchangeGoogleCode, googleAuthRedirect, googleClientId, googleOAuthConfig, verifyGoogleIdToken } from './google'
+import { consumeLoginCode, issueLoginCode, normalizeLoginEmail, normalizeLoginLocale } from './email-login'
+import { emailConfig } from './email'
 import { publicGeneration, publicOrder, rateLimit, readJson, requireUser, pageParams } from './http'
 import { enqueueJob, failGeneration, handleDeadLetter, handleVideoJob } from './jobs'
 import { jobToken, serveR2Object, sniffImageType, verifyUploadSignature } from './media'
@@ -114,6 +116,7 @@ app.get('/api/me', async (c) => {
     user: user ? publicUser(user) : null,
     config: {
       googleClientId: googleClientId(c.env) ?? null,
+      emailLogin: Boolean(emailConfig(c.env)),
       devLogin: !isProduction(c.env),
       paymentProvider: c.env.PAYMENT_PROVIDER,
       turnstileSiteKey: turnstileSiteKey(c.env),
@@ -203,6 +206,34 @@ app.post('/api/auth/google/one-tap', async (c) => {
     name: profile.name,
     picture: profile.picture,
     googleSub: profile.sub,
+    country: c.req.header('cf-ipcountry') ?? null,
+    locale: null,
+    attribution: requestAttribution(c, 'first'),
+    referral: await requestReferral(c),
+  })
+  await startSession(c, user.id)
+  return c.json({ user: publicUser(user) })
+})
+
+// 邮箱验证码登录：发码（同邮箱 60 秒一次、每小时最多 6 次）与验码（一次性，5 次错误即作废）
+app.post('/api/auth/email/start', async (c) => {
+  await rateLimit(c.env.AUTH_LIMITER, `email-start:${c.req.header('cf-connecting-ip') ?? 'local'}`)
+  const body = await readJson<{ email: string; locale: string }>(c)
+  const email = normalizeLoginEmail(body.email)
+  await issueLoginCode(c.env, email, normalizeLoginLocale(body.locale), c.req.header('cf-connecting-ip') ?? null)
+  return c.json({ ok: true })
+})
+
+app.post('/api/auth/email/verify', async (c) => {
+  await rateLimit(c.env.AUTH_LIMITER, `email-verify:${c.req.header('cf-connecting-ip') ?? 'local'}`)
+  const body = await readJson<{ email: string; code: string }>(c)
+  const email = normalizeLoginEmail(body.email)
+  await consumeLoginCode(c.env, email, body.code)
+  const user = await upsertUser(c.env, {
+    email,
+    name: null,
+    picture: null,
+    googleSub: null,
     country: c.req.header('cf-ipcountry') ?? null,
     locale: null,
     attribution: requestAttribution(c, 'first'),

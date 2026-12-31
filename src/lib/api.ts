@@ -58,6 +58,7 @@ export type PublicUser = {
 
 export type ClientConfig = {
   googleClientId: string | null
+  emailLogin: boolean
   devLogin: boolean
   paymentProvider: string
   turnstileSiteKey: string | null

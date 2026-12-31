@@ -11,6 +11,7 @@ export interface TemplateParams {
   takedown_received: { reportId: string; dueAt: string }
   takedown_resolved: { reportId: string; outcome: 'removed' | 'rejected' }
   content_removed: { reportId: string; videos: number }
+  login_code: { code: string; minutes: number }
   admin_takedown: { reportId: string; stage: 'new' | 'due_soon' | 'overdue'; reason: string; generationId: string | null; dueAt: string }
   admin_contact: { messageId: string; topic: string; email: string; message: string }
   // count：异常数量；total：分母（只有失败率有）；windowMinutes：统计窗口（积压为“超过多少分钟未完成”）
@@ -160,6 +161,23 @@ const USER_TEMPLATES: { [K in UserTemplate]: Record<Locale, Render<K>> } = {
       heading: '视频生成失败',
       paragraphs: [`这次生成没有成功，${p.credits} 个积分已退回你的账户。`, '可以用同一张照片再试一次，或者换一张正脸清晰的照片。'],
       cta: { label: '重新生成', url: link(ctx, '/') },
+    }),
+  },
+
+  login_code: {
+    en: (p) => ({
+      subject: `${p.code} is your ${brand} sign-in code`,
+      heading: 'Your sign-in code',
+      paragraphs: [
+        `Enter this code to sign in: ${p.code}`,
+        `The code expires in ${p.minutes} minutes and can only be used once.`,
+        "If you didn't ask to sign in, you can ignore this email.",
+      ],
+    }),
+    zh: (p) => ({
+      subject: `${p.code} 是你的 ${brand} 登录验证码`,
+      heading: '你的登录验证码',
+      paragraphs: [`请输入以下验证码完成登录：${p.code}`, `验证码 ${p.minutes} 分钟内有效，且只能使用一次。`, '如果这不是你本人的操作，忽略这封邮件即可。'],
     }),
   },
 
