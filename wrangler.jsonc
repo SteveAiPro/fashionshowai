@@ -6,6 +6,8 @@
   "compatibility_date": "2026-06-19",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  // 关掉每个版本独立的预览 URL，避免绕过域名上的规则
+  "preview_urls": false,
   "observability": { "enabled": true },
   "assets": {
     "directory": "./dist/client",
@@ -46,12 +48,12 @@
     {
       "binding": "DB",
       "database_name": "fashionshowai",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "55afe517-3d3e-4a15-b779-05b9a64ae27a",
       "migrations_dir": "migrations"
     }
   ],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "fashionshowai-media" }],
-  "kv_namespaces": [{ "binding": "KV", "id": "00000000000000000000000000000000" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "e632545003424e699e857c67e2e42127" }],
   "queues": {
     "producers": [{ "binding": "VIDEO_QUEUE", "queue": "fashionshowai-jobs" }],
     "consumers": [
