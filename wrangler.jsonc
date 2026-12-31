@@ -77,5 +77,5 @@
   "send_email": [{ "name": "EMAIL" }],
   // 5 分钟一次的 Cron：积分到期作废、成片/照片到期清理、卡住的任务补查、健康检查告警。
   // 首次部署先留空；确认账号 Cron 配额够用后再打开（wrangler.jsonc 改完需重新 build + deploy）。
-  "triggers": { "crons": [] }
+  "triggers": { "crons": ["*/5 * * * *"] }
 }
