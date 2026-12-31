@@ -38,7 +38,7 @@
     "STRIPE_PRODUCTS": "{}",
     // test | live（与密钥 sk_test_/sk_live_ 一致；production 下 test 会告警）
     "STRIPE_ENVIRONMENT": "test",
-    "GOOGLE_CLIENT_ID": "",
+    "GOOGLE_CLIENT_ID": "534949500267-pmejt119l172dl2koi3rhmj3c8dgn2mn.apps.googleusercontent.com",
     // Cloudflare Turnstile 站点密钥（公开）；留空 = 不启用。启用时必须同时 `wrangler secret put TURNSTILE_SECRET_KEY`
     "TURNSTILE_SITE_KEY": "",
     // 上传图片审核：openai（需 OPENAI_API_KEY）| none | mock（mock 只允许非 production）
