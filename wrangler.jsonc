@@ -1,0 +1,79 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // fashionshowai.online —— AI Fashion Show 热词站（模板：maynoraivideo-ai-rap / ShrimpReel）
+  "name": "fashionshowai",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-06-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "APP_ENV": "production",
+    "SITE_URL": "https://fashionshowai.online",
+    // waffo | dodo | stripe | mock（mock 只允许非 production）
+    "PAYMENT_PROVIDER": "stripe",
+    // yir（首选）| tryallapi | mock（仅本地/e2e，staging/production 禁止）
+    "VIDEO_PROVIDER": "yir",
+    // 主服务商提交失败（账户/不可用，非用户输入校验）且尚未拿到 request id 时，自动改用回退服务商重试一次
+    "VIDEO_FALLBACK_PROVIDER": "tryallapi",
+    // 管理员邮箱（逗号分隔）：登录即为管理员，同时接收举报、留言提醒和系统告警
+    "ADMIN_EMAILS": "crazyjianfeng@gmail.com",
+    // 交易邮件发件地址，域名须在 Cloudflare Email Service 完成 Onboard；留空 = 不发信（后台“邮件”页记为 skipped）
+    "EMAIL_FROM": "noreply@fashionshowai.online",
+    "WAFFO_ENVIRONMENT": "test",
+    // Waffo 店铺 ID（STO_xxx，公开）：订阅的客户门户要用；只卖积分包可以留空
+    "WAFFO_STORE_ID": "",
+    "DODO_ENVIRONMENT": "test",
+    // 每个积分包、订阅套餐对应支付商的 product id（JSON：{"starter":"PROD_xxx","monthly":"PROD_yyy",...}）
+    "WAFFO_PRODUCTS": "{}",
+    "DODO_PRODUCTS": "{}",
+    // Stripe Price id（price_xxx），与积分包/订阅套餐 id 对应
+    "STRIPE_PRODUCTS": "{}",
+    // test | live（与密钥 sk_test_/sk_live_ 一致；production 下 test 会告警）
+    "STRIPE_ENVIRONMENT": "test",
+    "GOOGLE_CLIENT_ID": "",
+    // Cloudflare Turnstile 站点密钥（公开）；留空 = 不启用。启用时必须同时 `wrangler secret put TURNSTILE_SECRET_KEY`
+    "TURNSTILE_SITE_KEY": "",
+    // 上传图片审核：openai（需 OPENAI_API_KEY）| none | mock（mock 只允许非 production）
+    "MODERATION_PROVIDER": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fashionshowai",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "fashionshowai-media" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "00000000000000000000000000000000" }],
+  "queues": {
+    "producers": [{ "binding": "VIDEO_QUEUE", "queue": "fashionshowai-jobs" }],
+    "consumers": [
+      {
+        "queue": "fashionshowai-jobs",
+        "max_batch_size": 5,
+        "max_batch_timeout": 2,
+        "max_retries": 10,
+        "dead_letter_queue": "fashionshowai-jobs-dlq"
+      },
+      // 死信：同一个 Worker 消费，任务判失败、退积分，健康检查据此告警（src/server.ts 按 -dlq 后缀分流）
+      { "queue": "fashionshowai-jobs-dlq", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 3 }
+    ]
+  },
+  "ratelimits": [
+    { "name": "UPLOAD_LIMITER", "namespace_id": "35191", "simple": { "limit": 20, "period": 60 } },
+    { "name": "GENERATE_LIMITER", "namespace_id": "35192", "simple": { "limit": 10, "period": 60 } },
+    { "name": "AUTH_LIMITER", "namespace_id": "35193", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Cloudflare Email Service（交易邮件、管理员提醒）。本地 dev / e2e 只模拟发送；不要加 "remote": true，否则会真的发信
+  "send_email": [{ "name": "EMAIL" }],
+  // 5 分钟一次的 Cron：积分到期作废、成片/照片到期清理、卡住的任务补查、健康检查告警。
+  // 首次部署先留空；确认账号 Cron 配额够用后再打开（wrangler.jsonc 改完需重新 build + deploy）。
+  "triggers": { "crons": [] }
+}
