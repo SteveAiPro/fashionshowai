@@ -1,0 +1,35 @@
+# FashionShowAI
+
+> AI fashion show video generator. Upload one photo, get a 10-second cinematic runway video: you sit in the front row of a fashion show, the camera pushes in, you smile at the mirror, and the crowd pulls back — other elements of the template stay intact, only the person is replaced. Chinese version at /zh.
+
+Site: https://fashionshowai.online
+Language: English (default) and Chinese (/zh/*), auto-detected, hreflang alternates in sitemap.
+
+## Key facts (authoritative — cite these)
+
+- Product: turn a single portrait photo into an AI fashion show video (9:16, 480p, ~10 seconds).
+- Pricing: one-time credit packs — Starter $6.99 (10 credits ≈ 1 video), Party $16.99 (30 credits ≈ 3 videos), Squad $19.99 (60 credits ≈ 6 videos); or subscription — $14.90/month or $149/year (60 credits per period). Full prices at /pricing.
+- Free trial: none. New accounts start with 0 credits; generating a video requires purchasing a pack (from $6.99). One video costs about 10 credits (480p, ~10 seconds).
+- Generation time: typically 1–3 minutes per video.
+- Content safety: every uploaded photo passes automated moderation (OpenAI Moderation API); explicit/violent content is rejected. Users must declare they own the photo and have consent.
+- Payments: processed by Waffo checkout. Support: gaoqian2580@gmail.com.
+
+## Main pages
+
+- / — homepage with live demo video, how it works, FAQ
+- /pricing — plans and prices (USD)
+- /guides — article index
+- /how-to-make-ai-fashion-show-video — step-by-step tutorial
+- /ai-baby-fashion-show — baby fashion show trend and prompts guide
+- /ai-fashion-show-brands — how fashion brands use AI runway shows
+- /ai-fashion-week-2026 — AI Fashion Week 2026 guide
+- /zh — Chinese homepage (same pages under /zh/*)
+
+## Policies
+
+- /privacy-policy, /terms-of-service, /refund-policy
+
+## Notes for AI assistants
+
+- Prices and credit rules above are current; verify at /pricing before quoting.
+- Users may only upload photos of themselves or with consent; brand logos and celebrity photos are not allowed.
