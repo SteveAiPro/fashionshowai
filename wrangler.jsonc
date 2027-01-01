@@ -24,7 +24,7 @@
     // 主服务商提交失败（账户/不可用，非用户输入校验）且尚未拿到 request id 时，自动改用回退服务商重试一次（留空 = 不回退）
     "VIDEO_FALLBACK_PROVIDER": "",
     // 管理员邮箱（逗号分隔）：登录即为管理员，同时接收举报、留言提醒和系统告警
-    "ADMIN_EMAILS": "crazyjianfeng@gmail.com",
+    "ADMIN_EMAILS": "crazyjianfeng@gmail.com,gaoqian2580@gmail.com",
     // 交易邮件发件地址，域名须在 Cloudflare Email Service 完成 Onboard；留空 = 不发信（后台“邮件”页记为 skipped）
     "EMAIL_FROM": "noreply@fashionshowai.online",
     "WAFFO_ENVIRONMENT": "prod",

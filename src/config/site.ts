@@ -43,13 +43,13 @@ export const site = {
     ],
     // 2027-01-01 起换成真实 API 生成结果：Seedance 2.0 Mini 480p（模板视频 + 照片换人）
     madeWith: { photo: '/demo/sample-photo-4.jpg', video: '/demo/real-seedance-frontrow.mp4', poster: '/demo/real-seedance-frontrow.jpg' },
-    // “创意”区块：每条 = 一张示例照片 + 一段成片。前两条是 2027-01-01 真实 API 生成（Seedance 2.0 Mini / Kling Motion Control）
+    // “创意”区块：每条 = 一张示例照片 + 一段成片，照片与成片必须是同一个人。前两条是 2027-01-01 真实 API 生成
     ideas: [
       { photo: '/demo/sample-photo-4.jpg', video: '/demo/real-seedance-frontrow.mp4', poster: '/demo/real-seedance-frontrow.jpg' },
       { photo: '/demo/sample-photo.jpg', video: '/demo/real-kling-frontrow.mp4', poster: '/demo/real-kling-frontrow.jpg' },
-      { photo: '/demo/sample-photo-2.jpg', video: '/demo/frontrow-her.mp4', poster: '/demo/frontrow-her.jpg' },
-      { photo: '/demo/sample-photo-3.jpg', video: '/demo/frontrow-him.mp4', poster: '/demo/frontrow-him.jpg' },
-      { photo: '/demo/sample-photo.jpg', video: '/demo/frontrow-guest.mp4', poster: '/demo/frontrow-guest.jpg' },
+      { photo: '/demo/sample-photo.jpg', video: '/demo/frontrow-her.mp4', poster: '/demo/frontrow-her.jpg' },
+      { photo: '/demo/sample-photo-2.jpg', video: '/demo/frontrow-him.mp4', poster: '/demo/frontrow-him.jpg' },
+      { photo: '/demo/sample-photo-3.jpg', video: '/demo/frontrow-guest.mp4', poster: '/demo/frontrow-guest.jpg' },
     ],
   },
 
