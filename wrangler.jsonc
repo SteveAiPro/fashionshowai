@@ -18,7 +18,7 @@
     "APP_ENV": "production",
     "SITE_URL": "https://fashionshowai.online",
     // waffo | dodo | stripe | mock（mock 只允许非 production）
-    "PAYMENT_PROVIDER": "stripe",
+    "PAYMENT_PROVIDER": "waffo",
     // yir（首选）| tryallapi | mock（仅本地/e2e，staging/production 禁止）
     "VIDEO_PROVIDER": "yir",
     // 主服务商提交失败（账户/不可用，非用户输入校验）且尚未拿到 request id 时，自动改用回退服务商重试一次
@@ -29,10 +29,10 @@
     "EMAIL_FROM": "noreply@fashionshowai.online",
     "WAFFO_ENVIRONMENT": "test",
     // Waffo 店铺 ID（STO_xxx，公开）：订阅的客户门户要用；只卖积分包可以留空
-    "WAFFO_STORE_ID": "",
+    "WAFFO_STORE_ID": "STO_3YZqFeue0cGj2iyEvaPLzq",
     "DODO_ENVIRONMENT": "test",
     // 每个积分包、订阅套餐对应支付商的 product id（JSON：{"starter":"PROD_xxx","monthly":"PROD_yyy",...}）
-    "WAFFO_PRODUCTS": "{}",
+    "WAFFO_PRODUCTS": "{\"starter\":\"PROD_1PVDAfFHJRHomBfmlBcXft\",\"party\":\"PROD_1EjRLeYNBs6sUdyWjout5h\",\"squad\":\"PROD_3Y9qUUomr6g1XNPlD0LRMV\"}",
     "DODO_PRODUCTS": "{}",
     // Stripe Price id（price_xxx），与积分包/订阅套餐 id 对应
     "STRIPE_PRODUCTS": "{}",
