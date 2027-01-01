@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createApimartProvider } from '#/server/video/apimart'
 import { VideoProviderError } from '#/server/video/types'
 
-// APIMart 网关契约：https://docs.apimart.ai/cn/api-reference/videos/kling-v2-6/kling-v2-6-motion-control-generation
+// APIMart 网关契约：https://docs.apimart.ai/cn/api-reference/videos/seedance-2-0/generation
 const env = (vars: Record<string, string> = {}) =>
   ({ APP_ENV: 'production', SITE_URL: 'https://fashionshowai.online', SESSION_SECRET: 'a'.repeat(64), APIMART_API_KEY: 'apimart_test', ...vars }) as unknown as Env
 
@@ -35,7 +35,7 @@ afterEach(() => {
 })
 
 describe('apimart provider：提交', () => {
-  it('照片和源视频提交给 kling motion control，时长/尺寸不传（跟随参考视频）', async () => {
+  it('照片和源视频提交给 seedance-2.0-mini，480p / 9:16 / 10 秒 / 无声', async () => {
     const calls = stubFetch({ '/v1/videos/generations': () => json(200, { code: 200, data: [{ status: 'submitted', task_id: 'task_1' }] }) })
     const provider = createApimartProvider(env())
     expect(await provider.submit(input)).toEqual({ requestId: 'task_1', meta: {} })
@@ -44,17 +44,18 @@ describe('apimart provider：提交', () => {
     expect(calls[0]!.init!.headers).toMatchObject({ Authorization: 'Bearer apimart_test' })
     const body = JSON.parse(String(calls[0]!.init!.body))
     expect(body).toMatchObject({
-      model: 'kling-v2-6-motion-control',
-      image_url: input.imageUrl,
-      video_url: input.sourceVideoUrl,
-      character_orientation: 'image',
-      mode: 'std',
-      keep_original_sound: 'no',
-      watermark_info: { enabled: false },
+      model: 'seedance-2.0-mini',
+      image_urls: [input.imageUrl],
+      video_urls: [input.sourceVideoUrl],
+      size: '9:16',
+      resolution: '480p',
+      duration: 10,
+      generate_audio: false,
     })
-    expect(body.prompt).toContain('Replace the woman seated in the centre')
-    expect(body).not.toHaveProperty('duration')
+    expect(body.prompt).toContain('把参考视频中坐在画面中央的人替换为参考图片中的人')
     expect(body).not.toHaveProperty('nsfw_check')
+    // 估算成本：(输出 10s + 模板参考 10s) × 1.1 美分 ≈ $0.22，与实测账单一致
+    expect(provider.costCents(10)).toBe(22)
   })
 
   it('没配 APIMART_API_KEY：不发请求，直接不可重试', async () => {

@@ -174,6 +174,8 @@ export function en(s: S) {
         { title: 'The group chat premiere', body: 'Seat yourself in the front row and send the clip before anyone else in the chat has seen the trend.' },
         { title: 'A birthday with a better seat', body: 'Use a friend’s photo (with their OK) and give them a runway cameo they can post on the day.' },
         { title: 'Creators who never miss the wave', body: 'Post your version while the trend is at its peak, with no shoot, no crew and no hall to book.' },
+        { title: 'The clips on this page are real', body: 'The first two clips here come straight from the live API — the photo on the left is the actual input, no manual retouching.' },
+        { title: 'A casual photo is enough', body: 'No studio shot required: a random café photo can still seat you in the front row.' },
       ],
       cta: 'Try it with your photo',
     },

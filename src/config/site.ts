@@ -41,16 +41,19 @@ export const site = {
       { video: '/demo/frontrow-her.mp4', poster: '/demo/frontrow-her.jpg', credit: 'Demo · front row · women' },
       { video: '/demo/frontrow-him.mp4', poster: '/demo/frontrow-him.jpg', credit: 'Demo · front row · men' },
     ],
-    madeWith: { photo: '/demo/sample-photo.jpg', video: '/demo/frontrow-her.mp4', poster: '/demo/frontrow-her.jpg' },
-    // “创意”区块：每条 = 一张示例照片 + 一段成片
+    // 2027-01-01 起换成真实 API 生成结果：Seedance 2.0 Mini 480p（模板视频 + 照片换人）
+    madeWith: { photo: '/demo/sample-photo-4.jpg', video: '/demo/real-seedance-frontrow.mp4', poster: '/demo/real-seedance-frontrow.jpg' },
+    // “创意”区块：每条 = 一张示例照片 + 一段成片。前两条是 2027-01-01 真实 API 生成（Seedance 2.0 Mini / Kling Motion Control）
     ideas: [
-      { photo: '/demo/sample-photo.jpg', video: '/demo/frontrow-her.mp4', poster: '/demo/frontrow-her.jpg' },
-      { photo: '/demo/sample-photo-2.jpg', video: '/demo/frontrow-him.mp4', poster: '/demo/frontrow-him.jpg' },
-      { photo: '/demo/sample-photo-3.jpg', video: '/demo/frontrow-guest.mp4', poster: '/demo/frontrow-guest.jpg' },
+      { photo: '/demo/sample-photo-4.jpg', video: '/demo/real-seedance-frontrow.mp4', poster: '/demo/real-seedance-frontrow.jpg' },
+      { photo: '/demo/sample-photo.jpg', video: '/demo/real-kling-frontrow.mp4', poster: '/demo/real-kling-frontrow.jpg' },
+      { photo: '/demo/sample-photo-2.jpg', video: '/demo/frontrow-her.mp4', poster: '/demo/frontrow-her.jpg' },
+      { photo: '/demo/sample-photo-3.jpg', video: '/demo/frontrow-him.mp4', poster: '/demo/frontrow-him.jpg' },
+      { photo: '/demo/sample-photo.jpg', video: '/demo/frontrow-guest.mp4', poster: '/demo/frontrow-guest.jpg' },
     ],
   },
 
-  // 视频模型，服务商由 VIDEO_PROVIDER 选择（yir 首选；tryallapi 为提交失败回退；mock 仅本地/e2e）。换模型时同时检查 src/server/video/ 下对应文件的入参与出参。
+  // 视频模型，服务商由 VIDEO_PROVIDER 选择（apimart 首选；yir/tryallapi 备选；mock 仅本地/e2e）。换模型时同时检查 src/server/video/ 下对应文件的入参与出参。
   video: {
     // yir.ai 网关（VIDEO_PROVIDER=yir）：照片 + 源视频走 Kling 参考模式（Motion Control）。prompt 只写「把视频中间的人换成照片里的人」，其他元素保持不变。
     yir: {
@@ -64,22 +67,22 @@ export const site = {
       // 填渠道 ID（如 ['official'] 只走 Kling 官方）则只在这些渠道里选，全部失败时任务失败。隐私政策要写明实际经过的渠道
       routingOnly: null as readonly string[] | null,
     },
-    // APIMart 网关（VIDEO_PROVIDER=apimart）：https://api.apimart.ai/v1，模型 Kling Motion Control（参考图 + 参考视频）。
-    // prompt 同样只写「把参考视频中间的人换成照片里的人」，其他元素保持不变。
+    // APIMart 网关（VIDEO_PROVIDER=apimart）：https://api.apimart.ai/v1，模型 Seedance 2.0 Mini（参考视频 + 参考图）。
+    // prompt 写清「场景/运镜跟随参考视频，只有画面中央的人换成参考图里的人」。2027-01-01 实测通过：换人 + 场景保留秀场，$0.22/条（480p）。
     apimart: {
-      model: 'kling-v2-6-motion-control',
+      model: 'seedance-2.0-mini',
       prompt:
-        'Replace the woman seated in the centre of the reference video with the person from the reference photo. The person from the photo takes her place with the same face, hair and outfit as in the photo, and copies her seated pose, subtle head turns, smiles and blinks exactly as they happen in the video. Keep everything else in the video unchanged: the other guests, the dim fashion show hall, the lighting, the framing and the slow push-in camera movement. Only the person changes. Photorealistic, vertical 9:16, natural indoor light.',
-      // std = 720p（便宜、快）；pro = 1080p
-      mode: 'std' as 'std' | 'pro',
-      // image：以参考图人物朝向为主（参考视频 3–10 秒）；video：跟随参考视频朝向（最长 30 秒）
-      characterOrientation: 'image' as 'image' | 'video',
-      // 模板源视频没有音轨，是否保留原声都无所谓，显式关掉
-      keepOriginalSound: false,
-      // true 时平台提交前用 omni-moderation-latest 再审核一次提示词和照片（额外计费）
+        '以参考视频为画面基础：场景、灯光、构图、其他观众和镜头运动全部跟随参考视频，保持完全不变。把参考视频中坐在画面中央的人替换为参考图片中的人：他/她拥有参考图片中完全相同的脸、发型和服装，坐在参考视频里同样的位置，动作完全跟随参考视频（坐姿、轻微转头、看向镜头、微笑、眨眼）。只有画面中央这个人物被替换，参考视频的其余一切元素保持原样。真实感人像，竖屏 9:16，室内自然光。',
+      // 480p ≈ $0.011/秒（按参考+输出总秒数）；720p ≈ $0.0238/秒
+      resolution: '480p' as '480p' | '720p',
+      // 9:16 或 adaptive（跟随输入）
+      size: '9:16',
+      // 模板源视频没有音轨，显式关掉同步音频
+      generateAudio: false,
+      // true 时平台提交前再审核一次提示词和照片
       nsfwCheck: false,
-      // 估算成本（美分/秒），按参考视频秒数计费；std 720p 约 $0.054–0.057/秒，以 APIMart 账单为准
-      costCentsPerSecond: 6,
+      // 估算成本（美分/秒），按 (参考视频秒数 + 输出秒数) 计费，见 apimart.ts 的 costCents
+      costCentsPerSecond: 1.1,
     },
     // TryAllAPI（VIDEO_FALLBACK_PROVIDER=tryallapi 或 VIDEO_PROVIDER=tryallapi）：聚合站模型名以控制台「模型广场」为准
     tryallapi: {
