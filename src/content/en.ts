@@ -706,6 +706,132 @@ export function en(s: S) {
           },
         ],
       },
+      baby: {
+        title: `AI baby fashion show: how the trend works and how to make one`,
+        description: `Why AI baby fashion show videos are everywhere, the prompts people use, and two ways to make one — including with a single photo and no prompt at all.`,
+        intro: `An AI baby fashion show is a short video in which babies or toddlers stride down a glowing catwalk like professional models — tiny suits, sweeping lights, an audience that claps on cue. Most of the ones you see on ${s.trendPlatform} were never filmed: they were generated.`,
+        sections: [
+          {
+            h: 'What the AI baby fashion show is',
+            p: [
+              'The format is simple: a video generator is asked to stage a full runway show, and the models are babies or small children. The results look like real show footage — a dark hall, camera flashes, a slow walk down the catwalk — which is exactly why the clips stop people mid-scroll.',
+              'Variants spread fast: a baby street fashion show with streetwear looks, a formal gala version, and clip compilations that string several shows together. Searches for an AI baby fashion show video or generator grew alongside the posts themselves.',
+            ],
+          },
+          {
+            h: 'Prompts people use to make one',
+            p: [
+              'In general-purpose video generators, people write prompts like: “a fashion show runway, a toddler in a tiny suit walking confidently toward the camera, professional lighting, audience taking photos, cinematic 4K.” Others add camera language — slow push-in, wide establishing shot — or name a style, such as Paris Fashion Week.',
+              'Prompt-based tools take trial and error: the walk, the outfit and the child\'s face all change between renders, and a usable clip usually takes several attempts.',
+            ],
+          },
+          {
+            h: 'The no-prompt way: one photo in',
+            p: [
+              'There is a second route that skips prompts entirely. [Our AI fashion show video generator](/) seats the person in your photo in the front row of a real-looking show — one clear photo, no prompt writing, and the camera move is already handled for you.',
+              'It is tuned for waist-up portraits, so results with very young children vary — the model was trained on adult faces and seats. Many parents still use it for themselves and the kids together, or make their own clip first and let the trend lead them to the baby format.',
+            ],
+          },
+          {
+            h: 'Before you post: privacy and labels',
+            p: [
+              'Only use photos of your own child, or of a child whose parent has agreed. Avoid anything that shows a school uniform, a home address or other identifying details, and switch on the platform\'s AI-generated label when you post — a realistic clip of a child without disclosure invites reports.',
+              'Keep the original photo private. A generated show clip is fun; the face behind it does not need to become public search material.',
+            ],
+          },
+          {
+            h: 'Why these clips travel so far',
+            p: [
+              'Baby content already over-performs on social platforms; add a spectacle format people associate with luxury fashion and the clip earns a second look. That mix — cute, absurd and oddly high-production — is the engine behind the trend, and it is why searches for an AI baby fashion show keep climbing.',
+            ],
+          },
+        ],
+      },
+      brands: {
+        title: `AI fashion shows by major brands, from Balenciaga to Hanifa`,
+        description: `Which fashion brands have staged AI fashion shows or AI campaigns, why they do it, and straight answers to the questions everyone searches for.`,
+        intro: `When a runway is generated instead of filmed, the brand saves weeks of production — and the internet does the marketing for free. From luxury houses to high-street names, AI fashion shows and AI-generated campaigns have moved from experiment to marketing plan. Here is what has actually happened, and what it means.`,
+        sections: [
+          {
+            h: 'Why brands put AI on the runway',
+            p: [
+              'A physical show costs a fortune: venue, set, lighting, travel, models, stylists. A generated show costs a fraction of that and can be re-rendered for every market in every language.',
+              'AI also removes creative limits. A collection can walk through a cathedral of water or down a street that does not exist — scenes no stage crew could build. And the format itself is news: a brand that releases a striking AI show gets coverage from fashion press and tech press at the same time.',
+            ],
+          },
+          {
+            h: 'The shows people search for',
+            p: [
+              'The first dedicated AI Fashion Week, organized by Maison Meta in New York in 2023 and covered by Vogue, is still the reference point — fully generated collections, judged like a real fashion week. Its later editions moved to Tokyo and continued online.',
+              'Hanifa\'s 3D digital show for its Pink Label Congo collection in 2020 — garments walked an invisible runway on Instagram Live — is often cited as the moment digital-only fashion shows proved they could carry real emotion. Luxury houses including Balenciaga have since used AI-generated imagery in campaigns, and searches for a Gucci AI fashion show or a Balenciaga AI fashion show grew from clips and lookbooks fans generate themselves. Even high-street names have tested AI models in campaign imagery.',
+            ],
+          },
+          {
+            h: 'Why is Gucci using AI?',
+            p: [
+              'Short answer: speed, scale and experimentation. AI imagery lets a house visualise collections before a single garment is sewn, test campaign directions without booking a shoot, and produce market-specific content quickly. It complements rather than replaces the physical show — the clothes still have to exist for customers to buy.',
+            ],
+          },
+          {
+            h: 'How is Louis Vuitton using AI?',
+            p: [
+              'Louis Vuitton and other LVMH houses have talked publicly about using AI behind the scenes: demand forecasting, product recommendation, and creative exploration with AI tools. AI-generated show visuals fit the same pattern — a design and marketing instrument, used alongside traditional craft rather than instead of it.',
+            ],
+          },
+          {
+            h: 'Is Zara using AI models?',
+            p: [
+              'Zara\'s parent Inditex has extensively digitised its photography pipeline, and industry reporting has covered campaigns using digital and AI-assisted model imagery. The precise split between a real studio shoot and an AI-assisted one is not always disclosed — which is exactly why the question keeps trending.',
+            ],
+          },
+          {
+            h: 'What it means for creators',
+            p: [
+              'The same tools that let a house re-render a show for every market put a front-row seat within reach of anyone. If the brands are teaching audiences what an AI fashion show looks like, you can join the format yourself: [make your own AI fashion show video from one photo](/) and post it into the same feeds the big shows compete in.',
+            ],
+          },
+        ],
+      },
+      week2026: {
+        title: `AI Fashion Week 2026: what it is and how to follow it`,
+        description: `What AI Fashion Week is, what the 2026 editions are expected to look like, where to watch, and how to be part of the runway moment yourself.`,
+        intro: `AI Fashion Week is the fashion week for collections that do not exist in fabric: designers generate runway-ready looks with AI models and AI staging, and the strongest collections get judged and showcased like any physical week. Here is how the event works and what to watch for in 2026.`,
+        sections: [
+          {
+            h: 'What AI Fashion Week is',
+            p: [
+              'The first edition was organized by Maison Meta in New York in 2023 and picked up coverage from Vogue and the fashion press: fully AI-generated collections, presented on generated runways, with a jury evaluating design quality rather than novelty. Later editions moved to Tokyo and continued to grow an online audience.',
+              'The format answers a real question: if a collection only needs to be convincing on screen, what stops a solo designer in a bedroom from showing next to the established houses? So far, the answer has been nothing but taste.',
+            ],
+          },
+          {
+            h: 'What to expect from AI Fashion Week 2026',
+            p: [
+              'Details for each 2026 edition come from the organizers, so treat any date list with healthy caution and check the official AI Fashion Week channels before planning around it.',
+              'What has stayed consistent across editions: submissions are digital collections, the shows are streamed rather than seated, and the winning designers get support to turn their generated lines into producible garments. Expect more brand partnerships this cycle — the 2023 and 2024 editions already pulled sponsors from tech and fashion alike.',
+            ],
+          },
+          {
+            h: 'How the collections are made',
+            p: [
+              'A designer writes detailed prompts for the garment, the model and the staging, generates hundreds of candidates, and edits down to a coherent line — the editing is where the fashion sense lives. Consistency across looks, fabric behaviour and camera language are the hard parts; anyone can generate one pretty dress, a tight collection of twenty is the actual craft.',
+              'Video is the newest layer: collections that started as stills are now walked down generated catwalks with moving cameras. That is the same shift behind the consumer trend — and the reason an [AI fashion show video generator](/) can seat you in a front row from a single photo.',
+            ],
+          },
+          {
+            h: 'Where to watch',
+            p: [
+              'Editions have been streamed live and the shows remain watchable afterwards on the official channels; fashion press and Vogue recap the winners each season. If you only follow one thing, follow the winner announcements — the jump in quality between editions is the clearest sign of where generative fashion is heading.',
+            ],
+          },
+          {
+            h: 'Sit in the front row yourself',
+            p: [
+              'You do not need a generated collection to be part of the moment. [Make your own front-row AI fashion show video](/) from one photo — the same camera language, a real-looking crowd, and you in the centre seat — and post it while the trend is still climbing.',
+            ],
+          },
+        ],
+      },
     } satisfies Record<ArticleKey, ArticleContent>,
   }
 }

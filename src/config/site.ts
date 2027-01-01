@@ -165,6 +165,9 @@ export const site = {
   articles: [
     { key: 'trend', slug: 'ai-fashion-show-trend', publishedAt: '2026-12-31', updatedAt: '2026-12-31' },
     { key: 'howTo', slug: 'how-to-make-ai-fashion-show-video', publishedAt: '2026-12-31', updatedAt: '2026-12-31' },
+    { key: 'baby', slug: 'ai-baby-fashion-show', publishedAt: '2027-01-01', updatedAt: '2027-01-01' },
+    { key: 'brands', slug: 'ai-fashion-show-brands', publishedAt: '2027-01-01', updatedAt: '2027-01-01' },
+    { key: 'week2026', slug: 'ai-fashion-week-2026', publishedAt: '2027-01-01', updatedAt: '2027-01-01' },
   ],
 
   seo: {

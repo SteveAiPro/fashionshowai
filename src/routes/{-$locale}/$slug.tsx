@@ -47,6 +47,35 @@ function breadcrumbItems(c: ReturnType<typeof getContent>, title: string, path: 
   ]
 }
 
+// 正文内链：把 [文字](/路径) 渲染成站内 <a>（只接受站内路径，外链一律当普通文本，避免被滥用注入）
+const INLINE_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g
+
+function InlineLinks({ text }: { text: string }) {
+  const lp = useLocalePath()
+  const parts: Array<string | { label: string; to: string }> = []
+  let last = 0
+  for (const match of text.matchAll(INLINE_LINK)) {
+    const start = match.index
+    if (start > last) parts.push(text.slice(last, start))
+    parts.push({ label: match[1], to: match[2] })
+    last = start + match[0].length
+  }
+  if (last < text.length) parts.push(text.slice(last))
+  return (
+    <>
+      {parts.map((part, i) =>
+        typeof part === 'string' ? (
+          part
+        ) : (
+          <a key={i} href={lp(part.to)} className="font-medium text-fg underline underline-offset-4">
+            {part.label}
+          </a>
+        ),
+      )}
+    </>
+  )
+}
+
 function ArticlePage() {
   const { article } = Route.useLoaderData()
   const c = useContent()
@@ -67,7 +96,7 @@ function ArticlePage() {
           <section key={section.h}>
             <h2>{section.h}</h2>
             {section.p.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>{<InlineLinks text={paragraph} />}</p>
             ))}
           </section>
         ))}
