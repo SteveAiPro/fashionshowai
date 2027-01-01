@@ -27,12 +27,12 @@
     "ADMIN_EMAILS": "crazyjianfeng@gmail.com",
     // 交易邮件发件地址，域名须在 Cloudflare Email Service 完成 Onboard；留空 = 不发信（后台“邮件”页记为 skipped）
     "EMAIL_FROM": "noreply@fashionshowai.online",
-    "WAFFO_ENVIRONMENT": "test",
+    "WAFFO_ENVIRONMENT": "prod",
     // Waffo 店铺 ID（STO_xxx，公开）：订阅的客户门户要用；只卖积分包可以留空
     "WAFFO_STORE_ID": "STO_3YZqFeue0cGj2iyEvaPLzq",
     "DODO_ENVIRONMENT": "test",
     // 每个积分包、订阅套餐对应支付商的 product id（JSON：{"starter":"PROD_xxx","monthly":"PROD_yyy",...}）
-    "WAFFO_PRODUCTS": "{\"starter\":\"PROD_1PVDAfFHJRHomBfmlBcXft\",\"party\":\"PROD_1EjRLeYNBs6sUdyWjout5h\",\"squad\":\"PROD_3Y9qUUomr6g1XNPlD0LRMV\"}",
+    "WAFFO_PRODUCTS": "{\"starter\":\"PROD_1BjI9lVFWES2klYpRM9h7l\",\"party\":\"PROD_5OfLj6UP7t5OLNgv5y00g4\",\"squad\":\"PROD_4J7pF7IMoY2ZxxrApNqz53\"}",
     "DODO_PRODUCTS": "{}",
     // Stripe Price id（price_xxx），与积分包/订阅套餐 id 对应
     "STRIPE_PRODUCTS": "{}",
