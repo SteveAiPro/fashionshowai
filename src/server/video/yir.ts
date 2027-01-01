@@ -56,7 +56,8 @@ export function createYirProvider(env: Env): VideoProvider {
             { role: 'reference_video', url: input.sourceVideoUrl },
           ],
         },
-        parameters: { duration: input.durationSeconds, resolution, aspect_ratio: 'auto', generate_audio: false, n: 1 },
+        // reference 模式的输出时长/比例跟随参考视频（Kling 2.6 的 duration/aspect_ratio/generate_audio 只在 text/image 模式生效）
+        parameters: { resolution, n: 1 },
       }
       if (routingOnly?.length) body.routing = { only: routingOnly }
       // yir 只投递 443 端口的 HTTPS 地址；本地 http 开发环境不带，靠轮询

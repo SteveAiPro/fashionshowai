@@ -42,7 +42,7 @@ npm run typecheck && npm test && npm run build && npm run seo:check -- --base ht
 
 ## 素材
 
-`public/demo/*.mp4|jpg`、`seed/templates/ai-fashion-show-v1-10s.mp4`、`public/og.png`、`public/favicon.svg` 均为本项目用 AI 生成的原创演示素材（非真人、非第三方），`site.examples.*.credit` 已标注为 Demo。
+`public/demo/*.mp4|jpg`、`seed/templates/ai-fashion-show-v2-10s.mp4`、`public/og.png`、`public/favicon.svg` 均为演示素材（`seed/templates` 的模板源视频由站主提供，`public/demo` 与图标为 AI 生成的演示素材），`site.examples.*.credit` 已标注为 Demo。
 源图（ImageGen 原图）在本地 `assets/src/`，不入库。要换真实素材时替换同名文件即可。
 
 ## 部署到 Cloudflare
@@ -55,8 +55,8 @@ npx wrangler kv namespace create fashionshowai-kv             # id 写回 wrangl
 npx wrangler queues create fashionshowai-jobs
 npx wrangler queues create fashionshowai-jobs-dlq
 npm run db:migrate:remote
-npx wrangler r2 object put fashionshowai-media/templates/ai-fashion-show-v1-10s.mp4 \
-  --file seed/templates/ai-fashion-show-v1-10s.mp4 --content-type video/mp4 --remote
+npx wrangler r2 object put fashionshowai-media/templates/ai-fashion-show-v2-10s.mp4 \
+  --file seed/templates/ai-fashion-show-v2-10s.mp4 --content-type video/mp4 --remote
 npx wrangler r2 bucket lifecycle add fashionshowai-media expire-uploads uploads/ --expire-days 8
 npx wrangler r2 bucket lifecycle add fashionshowai-media expire-outputs outputs/ --expire-days 31
 npx wrangler secret put SESSION_SECRET                         # openssl rand -hex 32

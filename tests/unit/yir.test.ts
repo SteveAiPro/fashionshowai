@@ -54,7 +54,8 @@ describe('yir provider：提交', () => {
           { role: 'reference_video', url: input().sourceVideoUrl },
         ],
       },
-      parameters: { duration: 12, aspect_ratio: 'auto', generate_audio: false, n: 1 },
+      // reference 模式只带 resolution 和 n，时长/比例跟随参考视频
+      parameters: { resolution: '720p', n: 1 },
       webhook_url: input().webhookUrl,
     })
     expect(body).not.toHaveProperty('max_cost')

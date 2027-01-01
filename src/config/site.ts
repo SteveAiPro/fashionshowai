@@ -25,7 +25,7 @@ export const site = {
   // 生成模板：provider 输出时长 = 源视频时长，所以每个时长档位各有一段剪好的源视频。
   // 源视频上传到 R2 的 templates/<文件名>，由 /media/templates/<文件名> 公开提供给 provider 拉取。
   template: {
-    id: 'ai-fashion-show-v1',
+    id: 'ai-fashion-show-v2',
     aspectRatio: '9:16',
     fullSeconds: 10,
   },
@@ -52,11 +52,11 @@ export const site = {
 
   // 视频模型，服务商由 VIDEO_PROVIDER 选择（yir 首选；tryallapi 为提交失败回退；mock 仅本地/e2e）。换模型时同时检查 src/server/video/ 下对应文件的入参与出参。
   video: {
-    // yir.ai 网关（VIDEO_PROVIDER=yir）：照片 + 源视频走 Kling Motion Control。prompt 按热词写清要保留什么。
+    // yir.ai 网关（VIDEO_PROVIDER=yir）：照片 + 源视频走 Kling 参考模式（Motion Control）。prompt 只写「把视频中间的人换成照片里的人」，其他元素保持不变。
     yir: {
       model: 'klingai/kling-2.6',
       prompt:
-        'The person in the reference photo sits in the centre of the front row at a dim fashion show, in the same outfit they wear in the photo. A white beaded gown sweeps across the lens, then a handheld phone camera pushes in past other guests until their face fills the frame: they smile, wink at the lens and turn back to the runway as the camera pulls away. Keep their face, hair and outfit identical. Vertical 9:16, natural indoor light.',
+        'Replace the woman seated in the centre of the reference video with the person from the reference photo. The person from the photo takes her place with the same face, hair and outfit as in the photo, and copies her seated pose, subtle head turns, smiles and blinks exactly as they happen in the video. Keep everything else in the video unchanged: the other guests, the dim fashion show hall, the lighting, the framing and the slow push-in camera movement. Only the person changes. Photorealistic, vertical 9:16, natural indoor light.',
       resolution: '720p',
       // 成本估算（美分/秒），只在出片时 yir 账单还没结算时用。按参考视频秒数计费，以 https://yir.ai/models 当前报价为准
       costCentsPerSecond: 7,
@@ -67,8 +67,9 @@ export const site = {
     // TryAllAPI（VIDEO_FALLBACK_PROVIDER=tryallapi 或 VIDEO_PROVIDER=tryallapi）：聚合站模型名以控制台「模型广场」为准
     tryallapi: {
       model: 'doubao-seedance-2-0-fast-260128',
+      // 回退只带照片不带源视频，所以这里按模板视频画面写一段「照片里的人坐在秀场前排」的描述
       prompt:
-        'The person in the reference photo sits in the centre of the front row at a dim fashion show, in the same outfit they wear in the photo. A white beaded gown sweeps across the lens, then a handheld phone camera pushes in past other guests until their face fills the frame: they smile, wink at the lens and turn back to the runway as the camera pulls away. Keep their face, hair and outfit identical. Vertical 9:16, natural indoor light.',
+        'The person in the reference photo sits in the centre of the front row at a dim fashion show, wearing the outfit from the photo, with other guests seated around them. A handheld phone camera slowly pushes in past the guests until their face fills the frame; they glance around, look into the lens, smile and blink. Keep their face, hair and outfit identical. Vertical 9:16, natural indoor light.',
       resolution: '720p',
       size: '720x1280',
       // 估算成本（美分/秒），只用于后台毛利；实际以 TryAllAPI 账单为准
@@ -82,7 +83,7 @@ export const site = {
 
   durations: [
     // 这个趋势只有一条固定机位：10 秒一镜到底。1 积分 = 1 秒，所以一条 10 秒成片 = 10 积分。
-    { id: 'frontrow', seconds: 10, credits: 10, source: 'ai-fashion-show-v1-10s.mp4', isFull: true },
+    { id: 'frontrow', seconds: 10, credits: 10, source: 'ai-fashion-show-v2-10s.mp4', isFull: true },
   ],
 
   // 积分包：一次性购买，买的积分永不过期（赠送积分可以设有效期，扣费时先扣快到期的）。价格用于展示与订单记录，实际收费以支付商后台为准。
