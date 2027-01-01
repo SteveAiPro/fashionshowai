@@ -41,7 +41,7 @@
     "STRIPE_ENVIRONMENT": "test",
     "GOOGLE_CLIENT_ID": "895738222416-a854b0iiuam2jhnahi2pjg19121pq9bj.apps.googleusercontent.com",
     // Cloudflare Turnstile 站点密钥（公开）；留空 = 不启用。启用时必须同时 `wrangler secret put TURNSTILE_SECRET_KEY`
-    "TURNSTILE_SITE_KEY": "",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAHMIR8Uxw_8u1GeW",
     // 上传图片审核：openai（需 OPENAI_API_KEY）| none | mock（mock 只允许非 production）
     "MODERATION_PROVIDER": "openai"
   },
