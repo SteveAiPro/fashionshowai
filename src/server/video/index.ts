@@ -1,4 +1,5 @@
 import { ApiError, isProduction } from '../util'
+import { createApimartProvider } from './apimart'
 import { createTryAllApiProvider } from './tryallapi'
 import { createYirProvider } from './yir'
 import type { VideoProvider } from './types'
@@ -26,6 +27,7 @@ function createMockProvider(): VideoProvider {
 export function activeVideoProviderId(env: Env): VideoProvider['id'] {
   if (env.VIDEO_PROVIDER === 'yir') return 'yir'
   if (env.VIDEO_PROVIDER === 'tryallapi') return 'tryallapi'
+  if (env.VIDEO_PROVIDER === 'apimart') return 'apimart'
   if (env.VIDEO_PROVIDER === 'mock' && !isProduction(env)) return 'mock'
   throw new ApiError(503, 'video_not_configured', `Unsupported VIDEO_PROVIDER: ${env.VIDEO_PROVIDER}`)
 }
@@ -34,7 +36,7 @@ export function activeVideoProviderId(env: Env): VideoProvider['id'] {
 export function videoFallbackProviderId(env: Env, primary: string = activeVideoProviderId(env)): VideoProvider['id'] | null {
   const raw = (env.VIDEO_FALLBACK_PROVIDER ?? '').trim()
   if (!raw || raw === primary) return null
-  if (raw === 'yir' || raw === 'tryallapi') return raw
+  if (raw === 'yir' || raw === 'tryallapi' || raw === 'apimart') return raw
   if (raw === 'mock' && !isProduction(env)) return 'mock'
   return null
 }
@@ -42,6 +44,7 @@ export function videoFallbackProviderId(env: Env, primary: string = activeVideoP
 export function getVideoProvider(env: Env, id: string = activeVideoProviderId(env)): VideoProvider {
   if (id === 'yir') return createYirProvider(env)
   if (id === 'tryallapi') return createTryAllApiProvider(env)
+  if (id === 'apimart') return createApimartProvider(env)
   if (id === 'mock' && !isProduction(env)) return createMockProvider()
   throw new ApiError(503, 'video_not_configured', `Unsupported video provider: ${id}`)
 }

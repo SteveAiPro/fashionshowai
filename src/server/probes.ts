@@ -177,6 +177,15 @@ async function probeVideo(env: Env): Promise<Outcome> {
     if (response.status >= 500) return fail(`TryAllAPI 返回 HTTP ${response.status}`)
     return ok(`鉴权正常（${base}，模型 ${site.video.tryallapi.model}）；余额请在 tryallapi 控制台查看`)
   }
+  if (id === 'apimart') {
+    const key = cleanSecret(env.APIMART_API_KEY)
+    if (!key) return fail('APIMART_API_KEY 未配置')
+    // APIMart 没有余额接口：用模型列表探测鉴权，401/403 说明 key 无效
+    const response = await fetch('https://api.apimart.ai/v1/models', { headers: { Authorization: `Bearer ${key}` } })
+    if (response.status === 401 || response.status === 403) return fail('APIMART_API_KEY 无效或无权访问')
+    if (response.status >= 500) return fail(`APIMart 返回 HTTP ${response.status}`)
+    return ok(`鉴权正常（api.apimart.ai，模型 ${site.video.apimart.model}）；余额请在 APIMart 控制台查看`)
+  }
   if (id === 'yir') {
     const key = cleanSecret(env.YIR_API_KEY)
     if (!key) return fail('YIR_API_KEY 未配置')

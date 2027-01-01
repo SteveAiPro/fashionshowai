@@ -23,6 +23,7 @@ STRIPE_WEBHOOK_SECRET=
 # --- Video: VIDEO_PROVIDER=yir (prod) / mock (local); VIDEO_FALLBACK_PROVIDER=tryallapi ---
 # yir.ai (primary) https://yir.ai/?ref=ctc47abk
 YIR_API_KEY=
+APIMART_API_KEY=
 # TryAllAPI (fallback) https://tryallapi.com/console/token
 TRYALLAPI_API_KEY=
 # Optional; default https://tryallapi.com
