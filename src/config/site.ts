@@ -38,8 +38,8 @@ export const site = {
       credit: 'Demo · runway shot',
     },
     aiVersions: [
-      { video: '/demo/frontrow-her.mp4', poster: '/demo/frontrow-her.jpg', credit: 'Demo · front row · women' },
-      { video: '/demo/frontrow-him.mp4', poster: '/demo/frontrow-him.jpg', credit: 'Demo · front row · men' },
+      { video: '/demo/real-seedance-frontrow.mp4', poster: '/demo/real-seedance-frontrow.jpg', credit: 'Real · Seedance 2.0 Mini' },
+      { video: '/demo/real-kling-frontrow.mp4', poster: '/demo/real-kling-frontrow.jpg', credit: 'Real · Kling Motion Control' },
     ],
     // 2027-01-01 起换成真实 API 生成结果：Seedance 2.0 Mini 480p（模板视频 + 照片换人）
     madeWith: { photo: '/demo/sample-photo-4.jpg', video: '/demo/real-seedance-frontrow.mp4', poster: '/demo/real-seedance-frontrow.jpg' },
