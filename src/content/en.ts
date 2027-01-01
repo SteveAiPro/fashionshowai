@@ -23,7 +23,7 @@ export function en(s: S) {
     meta: {
       // 首页 title 不加品牌后缀：品牌通常已含关键词，控制在 60 字符内（seo:check 会校验）
       homeTitle: `${k} Video from One Photo · From $6.99`,
-      homeDescription: `Turn one photo into an ${k} video: a 10-second front row runway clip with gown wipe, push-in and wink. Packs from $6.99, no subscription.`,
+      homeDescription: `Turn one photo into an ${k} video: a 10-second front row clip: seated among a row of guests, a handheld push-in, a smile and a wink to the lens. Packs from $6.99, no subscription.`,
       pricingTitle: `Pricing – ${b}`,
       pricingDescription: subs
         ? `Credit packs and monthly or yearly plans for ${k} AI videos. Pack credits never expire, cancel a plan anytime, failed renders are refunded automatically.`
@@ -60,7 +60,7 @@ export function en(s: S) {
     },
     hero: {
       title: `${k}: You in the Front Row`,
-      subtitle: `Upload one photo and take the centre seat at a runway show: a beaded gown sweeps past the lens, the camera pushes in and finds you. A 10-second front row AI video from the ${k} trend, made with a fashion show AI generator that asks for no prompt and no editing. Independent fan tool, not affiliated with TikTok or the trend's creators. From $6.99.`,
+      subtitle: `Upload one photo and take the centre seat at a runway show: you are seated in a full row of guests, and a handheld camera pushes in until it finds you. A 10-second front row AI video from the ${k} trend, made with a fashion show AI generator that asks for no prompt and no editing. Independent fan tool, not affiliated with TikTok or the trend's creators. From $6.99.`,
       badge: `Trending on ${s.trendPlatform}`,
       original: 'Runway shot',
       aiVersion: 'Front row AI',
@@ -103,7 +103,7 @@ export function en(s: S) {
     madeWith: {
       eyebrow: `Made with ${b}`,
       title: 'One photo in, one runway clip out',
-      body: 'No camera crew, no learning a runway walk. Upload a waist-up photo and the 10-second render keeps the gown wipe, the push-in and the wink exactly as the trend plays them.',
+      body: 'No camera crew, no learning a runway walk. Upload a waist-up photo and the 10-second render keeps the front-row seat, the push-in and the wink exactly as the trend plays them.',
       photoLabel: 'Uploaded photo',
       resultLabel: 'Generated clip',
     },
@@ -111,7 +111,7 @@ export function en(s: S) {
       eyebrow: 'The catch',
       title: `Filming the ${k} trend yourself is harder than it looks`,
       items: [
-        { title: 'You cannot book a front-row seat', body: 'The clip happens inside a dim runway hall, with a gown crossing the lens and a row of guests in low light. No spare bedroom looks like that.' },
+        { title: 'You cannot book a front-row seat', body: 'The clip happens inside a dim runway hall, with you seated in a full row of guests under low light. No spare bedroom looks like that.' },
         { title: 'Someone has to run the camera', body: 'The shot is one handheld push-in across a crowded row. It takes a patient friend, and the timing still has to line up with the sound.' },
         { title: 'Two seconds to land the look', body: 'You turn from the runway, meet the lens, smile and wink. One blink at the wrong moment and the whole take is gone.' },
       ],
@@ -122,7 +122,7 @@ export function en(s: S) {
       without: 'Filming it yourself',
       with: `With ${b}`,
       rows: [
-        { without: 'Find a runway, a gown and a hall full of guests', with: 'One waist-up photo is enough' },
+        { without: 'Find a runway and a hall full of guests', with: 'One waist-up photo is enough' },
         { without: 'Direct a friend through the zoom', with: 'The camera move is part of the shot' },
         { without: 'Nail the wink on the beat, take after take', with: 'Timing follows the original 10-second clip' },
         { without: 'Cut it, grade it and add the sound', with: 'Download a finished vertical MP4' },
@@ -134,7 +134,7 @@ export function en(s: S) {
       title: `How to make an ${k} video in 3 steps`,
       steps: [
         { title: 'Add one waist-up photo', body: 'One adult, facing the camera, natural indoor light. JPG, PNG or WebP up to 10 MB. The outfit in the photo is what you wear at the show.' },
-        { title: 'Run the 10-second front-row shot', body: 'One fixed shot, no prompt to write: the gown wipe, the handheld push-in, your look to the lens and the wink. 10 credits per render.' },
+        { title: 'Run the 10-second front-row shot', body: 'One fixed shot, no prompt to write: the front-row seat, the handheld push-in, your look to the lens and the wink. 10 credits per render.' },
         { title: 'Download and post', body: 'The vertical 9:16 MP4 lands in My videos in a few minutes with no watermark. Post it with the trending sound and label it as AI.' },
       ],
       cta: 'Start with your photo',
@@ -144,9 +144,9 @@ export function en(s: S) {
       eyebrow: 'About the trend',
       title: `What is the ${k} trend?`,
       paragraphs: [
-        `The ${k} trend is a short video format from TikTok and Reels: you are seated in the front row of a dim runway show. A white beaded gown sweeps across the lens, a handheld phone camera pushes in past the other guests until your face fills the frame, you smile, wink at the lens and turn back to the catwalk as the camera pulls away.`,
+        `The ${k} trend is a short video format from TikTok and Reels: you are seated in the front row of a dim runway show. You are seated in a full row of guests, a handheld phone camera pushes in past them until your face fills the frame, you smile, wink at the lens and settle back into the crowd as the camera pulls away.`,
         `People also search for it as the fashion show front row trend, the front row trend, a fashion show front row AI video or simply an AI runway video. What stays the same in every version is the camera move and the sound — most clips use one shared original audio from December 2026, so viewers recognise the format within the first second.`,
-        `${b} is a fashion show AI generator built around that single 10-second shot. You upload one photo, the model seats you in the centre seat in the outfit you already wear, and the render follows the same gown wipe, push-in and wink. No prompt to write, no timeline, no watermark.`,
+        `${b} is a fashion show AI generator built around that single 10-second shot. You upload one photo, the model seats you in the centre seat in the outfit you already wear, and the render follows the same front-row seat, push-in and wink. No prompt to write, no timeline, no watermark.`,
       ],
       guide: `Read the full ${k} trend guide`,
     },
@@ -155,7 +155,7 @@ export function en(s: S) {
       title: `Everything you need for a ${k} clip`,
       items: [
         { title: 'One photo is enough', body: 'A single waist-up photo is all the model needs to seat you in the centre seat, keeping your face, hair and outfit intact.' },
-        { title: 'The shot is fixed', body: 'Every render follows the same 10-second move — the gown wipe, the handheld push-in, the look and the wink. Nothing to direct.' },
+        { title: 'The shot is fixed', body: 'Every render follows the same 10-second move — the front-row wide shot, the handheld push-in, the look and the wink. Nothing to direct.' },
         { title: 'Vertical and ready to post', body: `Exports an ${s.template.aspectRatio} MP4 with no watermark, ready for Reels, Shorts or ${s.trendPlatform}.` },
         { title: 'Pay for one clip, not a bundle', body: 'One 10-second video costs 10 credits. Buy the pack you need — one video, three or six — and the credits never expire.' },
         { title: 'Private by default', body: `Uploads are stored privately, used only for your render and ${photoRetention}.` },
@@ -225,7 +225,7 @@ export function en(s: S) {
       items: [
         {
           q: `What is ${k}?`,
-          a: `${b} is an online tool that turns one photo into a 10-second AI fashion show video: you sit in the front row of a runway show, a gown sweeps past, the camera pushes in, you look at the lens and wink.`,
+          a: `${b} is an online tool that turns one photo into a 10-second AI fashion show video: you sit in the front row of a runway show surrounded by guests, the camera pushes in, you look at the lens and wink.`,
           guide: { article: 'trend', label: `Where the ${k} clip came from` },
         },
         {
@@ -632,19 +632,19 @@ export function en(s: S) {
       trend: {
         title: `What is the ${k} trend?`,
         description: `Where the front row runway clip came from, why it spread and how to join in with an AI fashion show video of yourself.`,
-        intro: `The ${k} trend is a 10-second vertical clip in which the camera starts on a runway, travels across a crowd of guests and settles on one person in the front row. That person smiles, winks at the lens and turns back to the show.`,
+        intro: `The ${k} trend is a 10-second vertical clip in which the camera opens on a front-row wide shot in a dim show hall, travels across a row of guests and settles on the person in the middle. That person smiles, winks at the lens and settles back into the crowd.`,
         sections: [
           {
             h: 'Where the clip came from',
             p: [
-              'The format took off on TikTok in the last week of December 2026 and moved to Reels within days. The earliest popular posts share one sound, and viewers began recognising the shot from the gown wipe alone, long before the face appears.',
+              'The format took off on TikTok in the last week of December 2026 and moved to Reels within days. The earliest popular posts share one sound, and viewers began recognising the shot from the dim front-row crowd alone, long before the face appears.',
               'Because the idea is easy to read without any dancing, talking or acting, it jumped quickly from fashion accounts to teachers, dads, makeup artists and anyone with one clear photo of themselves.',
             ],
           },
           {
             h: 'The shot, second by second',
             p: [
-              '0:00 — a model in a white beaded gown crosses right in front of the lens and clears the frame.',
+              '0:00 — front-row wide shot: you are seated in the middle of a full row of guests, the dim hall lit only by the show lights.',
               '0:01 — the handheld camera pushes in past the guests along the front row, looking for one seat.',
               '0:04 — the lens lands on you. You turn toward it, hold a relaxed smile and wink.',
               '0:07 — the camera pulls back out to the full row and you look back at the catwalk.',
@@ -653,7 +653,7 @@ export function en(s: S) {
           {
             h: 'Why it caught on',
             p: [
-              'The whole performance is a look and a wink, so almost anyone can picture themselves in it. The outfit in the photo carries straight over, and the room does the rest: low light, a bright gown and a camera that seems to find you by accident.',
+              'The whole performance is a look and a wink, so almost anyone can picture themselves in it. The outfit in the photo carries straight over, and the room does the rest: low light, a full row of real-looking guests and a camera that seems to find you by accident.',
             ],
           },
           {
@@ -666,7 +666,7 @@ export function en(s: S) {
           {
             h: 'Do it with AI',
             p: [
-              `With ${b} you upload a waist-up photo, spend 10 credits and get a vertical 9:16 MP4 with the gown wipe, the push-in, the wink and no watermark. The sound is added when you post, so the clip lands on the right audio page.`,
+              `With ${b} you upload a waist-up photo, spend 10 credits and get a vertical 9:16 MP4 with the front row, the push-in, the wink and no watermark. The sound is added when you post, so the clip lands on the right audio page.`,
             ],
           },
         ],
@@ -693,7 +693,7 @@ export function en(s: S) {
           {
             h: '3. Check the result',
             p: [
-              'Watch the first three seconds to confirm the gown wipe opens the clip, then the push-in: your face should fill the frame at about the four-second mark and the wink should land cleanly.',
+              'Watch the first three seconds to confirm the front-row wide shot opens the clip, then the push-in: your face should fill the frame at about the four-second mark and the wink should land cleanly.',
               'If a render fails, the credits return to your balance automatically. If a finished clip has a clear defect, contact support within 7 days and we will look at it.',
             ],
           },
@@ -701,7 +701,7 @@ export function en(s: S) {
             h: '4. Post it with the sound',
             p: [
               'Download the MP4 and upload it to TikTok, Reels or Shorts. Add the trending sound from any clip in the trend, so your post is attached to the same audio page.',
-              'Leave the opening second intact — the gown crossing the lens is how viewers recognise the format. Then switch on the app’s AI-generated label; a realistic clip without a label can be limited.',
+              'Leave the opening second intact — the dim front row full of guests is how viewers recognise the format. Then switch on the app’s AI-generated label; a realistic clip without a label can be limited.',
             ],
           },
         ],
