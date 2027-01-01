@@ -65,7 +65,7 @@ export function en(s: S) {
       original: 'Runway shot',
       aiVersion: 'Front row AI',
       chips: ['Front row seat', '10 s · 9:16', 'From $6.99'],
-      creditNote: 'The runway clip is the template; the two AI clips are real API generations.',
+      creditNote: 'The generated clip is a real API generation.',
     },
     generator: {
       // 只给读屏用（sr-only），不放关键词，避免隐藏文字堆词

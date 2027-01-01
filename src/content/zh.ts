@@ -58,7 +58,7 @@ export function zh(s: S): Content {
       original: '秀场原镜',
       aiVersion: '头排镜头',
       chips: ['头排座位', '10 秒 · 9:16', '$6.99 起'],
-      creditNote: '原版为模板素材；两张「头排镜头」均为真实 API 生成。',
+      creditNote: '右侧成片为真实 API 生成。',
     },
     generator: {
       title: '制作你的视频',

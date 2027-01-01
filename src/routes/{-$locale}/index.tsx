@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ArrowRight, Camera, Check, Clock, Coins, Film, Flame, ShieldCheck, Smartphone, Sparkles, X } from 'lucide-react'
+import { ArrowRight, Camera, Check, Clock, Coins, Film, Flame, ShieldCheck, Smartphone, X } from 'lucide-react'
 import { Faq, faqJsonLd } from '#/components/Faq'
 import { Generator } from '#/components/Generator'
 import { Pricing } from '#/components/Pricing'
@@ -45,21 +45,17 @@ function Home() {
             <span className="chip w-fit">
               <Flame className="size-4 text-accent" /> {c.hero.badge}
             </span>
-            <div className="grid grid-cols-3 gap-3 sm:gap-4">
-              <VideoCard video={ex.original.video} poster={ex.original.poster} label={c.hero.original} credit={ex.original.credit} />
-              {ex.aiVersions.map((v) => (
-                <VideoCard
-                  key={v.video}
-                  video={v.video}
-                  poster={v.poster}
-                  credit={v.credit}
-                  label={
-                    <>
-                      <Sparkles className="size-3" /> {c.hero.aiVersion}
-                    </>
-                  }
-                />
-              ))}
+            {/* 一张照片 → 一条真实生成的成片 */}
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+              <figure>
+                <img src={ex.madeWith.photo} alt={c.alt.inputPhoto} className="aspect-[3/4] w-full rounded-2xl object-cover ring-1 ring-line" />
+                <figcaption className="mt-2 text-center text-xs text-muted">{c.madeWith.photoLabel}</figcaption>
+              </figure>
+              <ArrowRight className="size-6 text-muted" aria-hidden />
+              <div>
+                <VideoCard video={ex.madeWith.video} poster={ex.madeWith.poster} />
+                <p className="mt-2 text-center text-xs text-muted">{c.madeWith.resultLabel}</p>
+              </div>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
               {c.hero.chips.map((chip) => (
